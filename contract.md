@@ -42,4 +42,63 @@ These requests contain conflicting preferences or requirements. The assistant sh
 
 12. "Find me a club that meets in the morning, but I can only attend evening activities."
 
-### 2.
+## 2. Assistant Response Format
+
+### 2.1 Example JSON Response 
+
+```json
+{
+  "request": "I'm interested in baking, but I'm only available on weekends.",
+  "results": [
+    {
+      "rank": 1,
+      "club_id": 34,
+      "club_name": "Home Bakers Club",
+      "match_explanation": "This club focuses on baking and meets on Saturday, which matches the user's interest and availability.",
+      "matched_criteria": [
+      "Baking",
+      "Weekend availability"
+      ],
+      "unmatched_criteria": [],
+      "missing_information": []
+    }
+  ]
+}
+```
+### 2.2 Explanation of Response Fields
+
+- **request:** The original request submitted by the user.
+
+- **results:** A list of recommended clubs, ordered from the best match to the closest alternative.
+
+- **rank:** The position of the club in the recommendations.
+
+- **club_id:** The unique ID of the club in the dataset.
+
+- **club_name:** The name of the recommended club.
+
+- **match_explanation:** A short explanation of why the club was recommended.
+
+- **matched_criteria:** The user's preferences that the club satisfies.
+
+- **unmatched_criteria:** The user's preferences that the club does not satisfy.
+
+- **missing_information:** Information that is unavailable in the dataset and could affect the recommendation.
+
+### 2.3 Edge-Case Behavior
+
+**1. Vague Requests**
+
+If the user's request is too vague, the assistant should ask a follow-up question to understand their interests or preferences. If the request is general but understandable, it can recommend relevant clubs.
+
+**2. No Matching Clubs**
+
+If no clubs fully match the user's requirements, the assistant should recommend the closest alternatives and clearly explain what does not match.
+
+**3. Conflicting Requirements**
+
+If the user provides conflicting requirements, the assistant should identify the conflict and ask which preference is more important before making recommendations.
+
+**4. Missing Information**
+
+If a club has missing information, the assistant should not assume or invent details. It should use the available information, mention what is missing, and explain how this may affect the recommendation.
