@@ -41,3 +41,5 @@ These requests contain conflicting preferences or requirements. The assistant sh
 11. "I want to join a chess club that meets on Mondays, but I'm only available on Fridays."
 
 12. "Find me a club that meets in the morning, but I can only attend evening activities."
+
+### 2.
