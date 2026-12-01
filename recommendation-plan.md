@@ -124,5 +124,3 @@ Some preferences may be essential rather than optional. For example, if a user s
 If no clubs meet a strict requirement, the assistant should explain that no exact matches are available. It can then offer the closest alternatives separately, clearly explaining which requirement they do not satisfy.
 
 The assistant should never present a club as a full match if it does not meet an important requirement.
-
-Closest alternatives that do not meet strict requirements will be presented separately from the main recommendations and clearly labeled.
